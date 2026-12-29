@@ -14,6 +14,9 @@
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@fontsource/space-grotesk": "^5.2.10",
     "@gsap/react": "^2.1.2",
+    "@vercel/functions": "^4.0.8",
+    "altcha": "^3.9.2",
+    "altcha-lib": "^2.10.0",
     "express": "^5.2.1",
     "gsap": "^3.12.5",
     "i18next": "^25.7.3",
@@ -26,6 +29,8 @@
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.0.0",
     "autoprefixer": "^10.5.0",
     "d3-geo": "^3.1.2",

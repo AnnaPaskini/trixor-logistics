@@ -108,6 +108,10 @@
     }
   },
   "contact": {
+    "captchaRequired": "Please tick the verification box.",
+    "captchaLoading": "Loading verification…",
+    "captchaReload": "Retry loading verification",
+    "captchaError": "Verification failed. Please tick the box again.",
     "error": "We could not send your request. Check your connection and try again.",
     "sectionLabel": "Availability",
     "sectionTitle": "CHECK CAPACITY ON YOUR ROUTE",

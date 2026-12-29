@@ -108,6 +108,10 @@
     }
   },
   "contact": {
+    "captchaRequired": "Bitte das Kästchen zur Bestätigung anklicken.",
+    "captchaLoading": "Prüfung wird geladen…",
+    "captchaReload": "Prüfung erneut laden",
+    "captchaError": "Überprüfung fehlgeschlagen. Bitte das Kästchen erneut anklicken.",
     "error": "Senden fehlgeschlagen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "sectionLabel": "Freie Kapazitäten",
     "sectionTitle": "VERFÜGBARKEIT AUF IHRER ROUTE PRÜFEN",
