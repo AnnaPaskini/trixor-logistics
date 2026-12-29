@@ -179,7 +179,7 @@
       "gdpr": "GDPR",
       "rules": "Internal Rules"
     },
-    "copyright": "© 2025 Trixor Logistics s.r.o. | IČO: XXXXXXXX"
+    "copyright": "© 2025 Trixor Logistics s.r.o."
   },
   "stats": {
     "fleetUnits": { "value": "55+", "label": "Trucks", "subLabel": "Own fleet" },

@@ -2,6 +2,7 @@ import { Banknote, CheckCircle, ChevronRight, Clock, Mail, MapPin, Phone, Send }
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { VACANCIES_DATA } from '../constants';
+import { careersEmail } from '../src/formRouting';
 import ScrollReveal from './ScrollReveal';
 
 const Vacancies: React.FC = () => {
@@ -112,7 +113,7 @@ const Vacancies: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-neutral-500 uppercase tracking-wider">{t('vacancies.form.sendCv')}</p>
-                      <a href="mailto:jobs@trixor.cz" className="text-lg font-bold hover:text-primary transition-colors">jobs@trixor.cz</a>
+                      <a href={`mailto:${careersEmail}`} className="text-lg font-bold hover:text-primary transition-colors">{careersEmail}</a>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">

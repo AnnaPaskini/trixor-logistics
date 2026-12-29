@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { COMPANY } from '../constants';
 
 // Web3Forms public form IDs select verified recipients. Never use a secret here.
 // Override both destinations with VITE_WEB3FORMS_KEY, or route each one separately.
@@ -10,4 +11,4 @@ export const formKeys = {
 };
 
 // This public mailto address is independent of the Web3Forms recipients.
-export const careersEmail = import.meta.env.VITE_CAREERS_EMAIL?.trim() || 'anna.paskini@outlook.com';
+export const careersEmail = import.meta.env.VITE_CAREERS_EMAIL?.trim() || COMPANY.email;

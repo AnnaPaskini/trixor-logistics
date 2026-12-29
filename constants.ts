@@ -4,6 +4,11 @@ import { EquipmentType } from "./types";
 import equipmentRaw from "./data/equipment.json";
 import vacanciesRaw from "./data/vacancies.json";
 
+export const COMPANY = {
+  ico: '05883580',
+  email: 'info@trixor.cz',
+} as const;
+
 const iconMap: Record<string, LucideIcon> = {
   Box,
   Container,

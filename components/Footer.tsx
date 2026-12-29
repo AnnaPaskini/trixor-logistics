@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { COMPANY } from '../constants';
 
 const Footer: React.FC = () => {
   const { t } = useTranslation();
@@ -51,7 +52,7 @@ const Footer: React.FC = () => {
         <div>
           <h4 className="text-white font-bold uppercase tracking-wider mb-6">{t('footer.contact.title')}</h4>
           <p className="mb-2 hover:text-white transition-colors"><a href="tel:+420226886224">+420 226 886 224</a></p>
-          <p className="mb-2 hover:text-white transition-colors"><a href="mailto:info@trixor.cz">info@trixor.cz</a></p>
+          <p className="mb-2 hover:text-white transition-colors"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
           <p className="mt-4 text-xs text-white transition-color">{t('footer.contact.dispatch')}: +420 777 123 456</p>
         </div>
 
@@ -78,7 +79,7 @@ const Footer: React.FC = () => {
       </div>
 
       <div className="container mx-auto px-4 md:px-8 pt-8 mt-8 text-center text-xs text-white transition-color relative z-10">
-        <p>{t('footer.copyright')}</p>
+        <p>{t('footer.copyright')} | <span className="whitespace-nowrap">IČO: {COMPANY.ico}</span></p>
       </div>
     </footer>
   );
