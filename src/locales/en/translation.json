@@ -97,6 +97,12 @@
       "desc": "99% delivered on schedule."
     }
   },
+  "captcha": {
+    "loading": "Loading verification…",
+    "expired": "Verification expired. Please complete it again.",
+    "failed": "Verification failed to load. Check your connection and allow hCaptcha.",
+    "retry": "Retry verification"
+  },
   "contact": {
     "error": "We could not send your request. Check your connection and try again.",
     "sectionLabel": "Availability",

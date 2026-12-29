@@ -97,6 +97,12 @@
       "desc": "99 % termingerecht."
     }
   },
+  "captcha": {
+    "loading": "Prüfung wird geladen…",
+    "expired": "Die Prüfung ist abgelaufen. Bitte wiederholen Sie sie.",
+    "failed": "Die Prüfung konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und erlauben Sie hCaptcha.",
+    "retry": "Prüfung wiederholen"
+  },
   "contact": {
     "error": "Senden fehlgeschlagen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "sectionLabel": "Freie Kapazitäten",

@@ -1,7 +1,8 @@
 
-import { Check, CheckCircle, Send } from 'lucide-react';
+import { Check, CheckCircle } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
+import EnquiryForm from './EnquiryForm';
 import ScrollReveal from './ScrollReveal';
 
 import type { EquipmentType } from '../types';
@@ -15,49 +16,12 @@ interface ContactFormProps {
 const ContactForm: React.FC<ContactFormProps> = ({ selected, onSelect }) => {
   const { t } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [submitError, setSubmitError] = useState(false);
   const [formData, setFormData] = useState({
     loading: '',
     unloading: '',
     weight: '',
     email: ''
   });
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setSubmitError(false);
-
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: 'b9fb802c-3db0-45e6-ad0e-c2a5d4239533',
-          subject: `Rate Request: ${formData.loading} → ${formData.unloading}`,
-          from_name: 'Trixor Rate Request',
-          loading_city: formData.loading,
-          unloading_city: formData.unloading,
-          cargo_type: selected.id[0].toUpperCase() + selected.id.slice(1),
-          weight: formData.weight,
-          email: formData.email,
-        }),
-      });
-
-      if (!response.ok || !(await response.json()).success) {
-        setSubmitError(true);
-      } else {
-        setSubmitted(true);
-      }
-    } catch {
-      setSubmitError(true);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -131,7 +95,19 @@ const ContactForm: React.FC<ContactFormProps> = ({ selected, onSelect }) => {
             {/* Right Column: Form */}
             <div className="min-w-0 lg:w-7/12">
               {!submitted ? (
-                <form onSubmit={handleSubmit} className="bg-white p-4 sm:p-8 rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300">
+                <EnquiryForm
+                  kind="freight"
+                  onSuccess={() => setSubmitted(true)}
+                  fields={{
+                    subject: `Trixor | Freight | ${selected.name} | ${formData.loading.trim()} → ${formData.unloading.trim()}`,
+                    from_name: 'Trixor Rate Request',
+                    loading_city: formData.loading.trim(),
+                    unloading_city: formData.unloading.trim(),
+                    cargo_type: selected.id[0].toUpperCase() + selected.id.slice(1),
+                    weight: formData.weight,
+                    email: formData.email,
+                  }}
+                  className="bg-white p-4 sm:p-8 rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300">
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div className="space-y-2">
@@ -206,16 +182,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ selected, onSelect }) => {
                       />
                     </div>
                   </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full bg-primary hover:bg-primary-dark text-white font-bold uppercase tracking-wider rounded-lg py-4 hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {loading ? t('contact.form.sending') : t('contact.form.submit')} <Send size={18} />
-                  </button>
-                  {submitError && <p role="alert" className="text-primary text-sm mt-3">{t('contact.error')}</p>}
-                </form>
+                </EnquiryForm>
               ) : (
                 <div className="bg-white p-10 rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300 h-full flex flex-col items-center justify-center text-center min-h-[500px]">
                   <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-600 mb-6">

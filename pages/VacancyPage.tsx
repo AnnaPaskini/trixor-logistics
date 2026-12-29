@@ -2,6 +2,8 @@ import { ArrowLeft, Check, CheckCircle2, Clock, MapPin, Send } from 'lucide-reac
 import React, { useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
+import EnquiryForm from '../components/EnquiryForm';
+import { careersEmail } from '../src/formRouting';
 import { VACANCIES_DATA } from '../constants';
 
 const VacancyPage: React.FC = () => {
@@ -16,44 +18,6 @@ const VacancyPage: React.FC = () => {
         message: ''
     });
     const [submitted, setSubmitted] = useState(false);
-    const [loading, setLoading] = useState(false);
-    const [submitError, setSubmitError] = useState(false);
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setLoading(true);
-        setSubmitError(false);
-
-        try {
-            const response = await fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    access_key: 'b9fb802c-3db0-45e6-ad0e-c2a5d4239533',
-                    subject: `New Application: ${vacancy?.title}`,
-                    from_name: 'Trixor Careers',
-                    name: formData.name,
-                    phone: formData.phone,
-                    email: formData.email,
-                    message: formData.message,
-                    position: vacancy?.title,
-                }),
-            });
-
-            if (!response.ok || !(await response.json()).success) {
-                setSubmitError(true);
-            } else {
-                setSubmitted(true);
-                setFormData({ name: '', phone: '', email: '', message: '' });
-            }
-        } catch {
-            setSubmitError(true);
-        } finally {
-            setLoading(false);
-        }
-    };
 
     if (!vacancy) {
         return (
@@ -153,12 +117,27 @@ const VacancyPage: React.FC = () => {
                                     <h2 className="text-2xl font-black text-neutral-900 mb-2">{t('vacancies.applyNow')}</h2>
                                     <p className="text-neutral-500 mb-6">{t('vacancies.form.desc')}</p>
 
-                                    <form onSubmit={handleSubmit} className="space-y-4">
+                                    <EnquiryForm
+                                        kind="careers"
+                                        className="space-y-4"
+                                        fields={{
+                                            ...formData,
+                                            subject: `Trixor | Careers | ${vacancy.title}`,
+                                            from_name: 'Trixor Careers',
+                                            position: vacancy.title,
+                                        }}
+                                        onSuccess={() => {
+                                            setSubmitted(true);
+                                            setFormData({ name: '', phone: '', email: '', message: '' });
+                                        }}
+                                    >
                                         <div>
-                                            <label className="block text-sm font-bold text-neutral-700 mb-1">{t('vacancies.form.fullName')} *</label>
+                                            <label htmlFor="applicant-name" className="block text-sm font-bold text-neutral-700 mb-1">{t('vacancies.form.fullName')} *</label>
                                             <input
                                                 type="text"
                                                 required
+                                                id="applicant-name"
+                                                name="name"
                                                 value={formData.name}
                                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                                 className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:border-primary"
@@ -167,10 +146,12 @@ const VacancyPage: React.FC = () => {
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm font-bold text-neutral-700 mb-1">{t('vacancies.form.phone')} *</label>
+                                            <label htmlFor="applicant-phone" className="block text-sm font-bold text-neutral-700 mb-1">{t('vacancies.form.phone')} *</label>
                                             <input
                                                 type="tel"
                                                 required
+                                                id="applicant-phone"
+                                                name="phone"
                                                 value={formData.phone}
                                                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                                 className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:border-primary"
@@ -179,9 +160,11 @@ const VacancyPage: React.FC = () => {
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm font-bold text-neutral-700 mb-1">{t('vacancies.form.emailAddress')}</label>
+                                            <label htmlFor="applicant-email" className="block text-sm font-bold text-neutral-700 mb-1">{t('vacancies.form.emailAddress')}</label>
                                             <input
                                                 type="email"
+                                                id="applicant-email"
+                                                name="email"
                                                 value={formData.email}
                                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                                 className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:border-primary"
@@ -190,35 +173,27 @@ const VacancyPage: React.FC = () => {
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm font-bold text-neutral-700 mb-1">{t('vacancies.form.message')}</label>
+                                            <label htmlFor="applicant-message" className="block text-sm font-bold text-neutral-700 mb-1">{t('vacancies.form.message')}</label>
                                             <textarea
                                                 rows={3}
+                                                id="applicant-message"
+                                                name="message"
                                                 value={formData.message}
                                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                                 className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:border-primary resize-none"
                                                 placeholder={t('vacancies.form.messagePlaceholder')}
                                             />
                                         </div>
-
-                                        <button
-                                            type="submit"
-                                            disabled={loading}
-                                            className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark disabled:opacity-50 text-white py-4 font-bold uppercase tracking-wider transition-all"
-                                        >
-                                            <Send size={18} />
-                                            {loading ? t('contact.form.sending') : t('vacancies.form.submit')}
-                                        </button>
-                                      {submitError && <p role="alert" className="text-primary text-sm mt-3">{t('contact.error')}</p>}
-                                    </form>
+                                    </EnquiryForm>
 
                                     <div className="mt-6 pt-6 border-t border-neutral-200 text-center">
                                         <p className="text-neutral-500 text-sm mb-2">{t('vacancies.form.sendCv')}:</p>
                                         <a
-                                            href="mailto:anna.paskini@outlook.com"
+                                            href={`mailto:${careersEmail}`}
                                             className="flex items-center justify-center gap-2 text-primary text-sm sm:text-base font-bold hover:underline [overflow-wrap:anywhere]"
                                         >
                                             <Send size={16} />
-                                            anna.paskini@outlook.com
+                                            {careersEmail}
                                         </a>
                                     </div>
                                 </div>
