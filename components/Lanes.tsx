@@ -72,6 +72,8 @@ interface City {
   name: string;
   lat: number;
   lon: number;
+  highlighted?: boolean;
+  label?: { x: number; y: number; anchor: 'start' | 'middle' | 'end' };
 }
 
 interface LaneConfig {
@@ -85,16 +87,16 @@ interface LaneConfig {
 // --- Data ---
 
 const CITIES: Record<string, City> = {
-  PRAGUE: { id: 'PRAGUE', name: 'Prague', lat: 50.0755, lon: 14.4378 },
-  BERLIN: { id: 'BERLIN', name: 'Berlin', lat: 52.5200, lon: 13.4050 },
-  HAMBURG: { id: 'HAMBURG', name: 'Hamburg', lat: 53.5511, lon: 9.9937 },
-  MUNICH: { id: 'MUNICH', name: 'Munich', lat: 48.1351, lon: 11.5820 },
-  VIENNA: { id: 'VIENNA', name: 'Vienna', lat: 48.2082, lon: 16.3738 },
-  BUDAPEST: { id: 'BUDAPEST', name: 'Budapest', lat: 47.4979, lon: 19.0402 },
-  BRATISLAVA: { id: 'BRATISLAVA', name: 'Bratislava', lat: 48.1486, lon: 17.1077 },
-  WARSAW: { id: 'WARSAW', name: 'Warsaw', lat: 52.2297, lon: 21.0122 },
-  DORTMUND: { id: 'DORTMUND', name: 'Dortmund', lat: 51.5136, lon: 7.4653 },
-  FRANKFURT: { id: 'FRANKFURT', name: 'Frankfurt', lat: 50.1109, lon: 8.6821 },
+  PRAGUE: { id: 'PRAGUE', name: 'Prague', lat: 50.0755, lon: 14.4378, highlighted: true, label: { x: 16, y: 6, anchor: 'start' } },
+  BERLIN: { id: 'BERLIN', name: 'Berlin', lat: 52.5200, lon: 13.4050, highlighted: true },
+  HAMBURG: { id: 'HAMBURG', name: 'Hamburg', lat: 53.5511, lon: 9.9937, highlighted: true },
+  MUNICH: { id: 'MUNICH', name: 'Munich', lat: 48.1351, lon: 11.5820, label: { x: -16, y: -11, anchor: 'middle' } },
+  VIENNA: { id: 'VIENNA', name: 'Vienna', lat: 48.2082, lon: 16.3738, highlighted: true, label: { x: 1, y: 35, anchor: 'end' } },
+  BUDAPEST: { id: 'BUDAPEST', name: 'Budapest', lat: 47.4979, lon: 19.0402, highlighted: true, label: { x: 0, y: 39, anchor: 'middle' } },
+  BRATISLAVA: { id: 'BRATISLAVA', name: 'Bratislava', lat: 48.1486, lon: 17.1077, highlighted: true, label: { x: 13, y: -16, anchor: 'start' } },
+  WARSAW: { id: 'WARSAW', name: 'Warsaw', lat: 52.2297, lon: 21.0122, highlighted: true },
+  DORTMUND: { id: 'DORTMUND', name: 'Dortmund', lat: 51.5136, lon: 7.4653, label: { x: -5, y: -13, anchor: 'middle' } },
+  FRANKFURT: { id: 'FRANKFURT', name: 'Frankfurt', lat: 50.1109, lon: 8.6821, label: { x: -12, y: 23, anchor: 'middle' } },
 };
 
 const LANES: LaneConfig[] = [
@@ -216,14 +218,14 @@ const Lanes: React.FC = () => {
             </div>
 
             {/* THE MAP */}
-            <div className="w-full md:max-w-5xl aspect-[4/3] bg-[#0A0A0A] md:rounded-xl overflow-hidden relative shadow-2xl md:border border-neutral-800 group -mx-4 md:mx-auto">
+            <div className="w-full md:max-w-5xl aspect-[10/9] sm:aspect-[4/3] bg-[#0A0A0A] md:rounded-xl overflow-hidden relative shadow-2xl md:border border-neutral-800 group -mx-4 md:mx-auto">
 
               {/* Vignette Overlay for Fade Effect at Edges - MUCH LARGER NOW */}
               <div
                 className="absolute inset-0 pointer-events-none z-10"
                 style={{
                   background: `
-                    radial-gradient(ellipse 110% 90% at 50% 50%, transparent 55%, rgba(10,10,10,0.4) 85%, #0A0A0A 100%),
+                    radial-gradient(ellipse 110% 90% at 50% 50%, transparent 65%, rgba(10,10,10,0.35) 90%, #0A0A0A 100%),
                     linear-gradient(to bottom, rgba(10,10,10,0.1) 0%, transparent 20%, transparent 80%, rgba(10,10,10,0.1) 100%)
                   `
                 }}
@@ -231,7 +233,7 @@ const Lanes: React.FC = () => {
 
               <svg
                 viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
-                className="w-full h-full"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[118%] sm:w-full h-full"
               >
                 {/* Definitions for Animations and Filters */}
                 <defs>
@@ -433,31 +435,34 @@ const Lanes: React.FC = () => {
                 {Object.values(CITIES).map((city) => {
                   const [x, y] = projection([city.lon, city.lat]) || [0, 0];
                   const isPrague = city.id === 'PRAGUE';
-                  const isHub = ['BERLIN', 'VIENNA'].includes(city.id);
+                  const { x: dx, y: dy, anchor } = city.label ?? { x: 0, y: -16, anchor: 'middle' };
 
-                  if (isPrague) {
-                    return (
-                      <g key={city.id} transform={`translate(${x}, ${y})`}>
-                        {/* Pulsing Rings for HQ */}
-                        <circle r="10" fill="none" stroke="#B32025" strokeWidth="2" opacity="0.5">
+                  return (
+                    <g key={city.id} transform={`translate(${x}, ${y})`} className="pointer-events-none select-none">
+                      {isPrague && (
+                        <circle r="10" fill="none" stroke="#B32025" strokeWidth="2">
                           <animate attributeName="r" values="10;40" dur="2.5s" repeatCount="indefinite" />
                           <animate attributeName="opacity" values="0.8;0" dur="2.5s" repeatCount="indefinite" />
                         </circle>
-                        <circle r="6" fill="#B32025" stroke="#FFFFFF" strokeWidth="2" />
-                        <text y={-15} textAnchor="middle" className="font-mono font-bold text-[14px] fill-white uppercase tracking-widest pointer-events-none" style={{ textShadow: '0 2px 8px rgba(0,0,0,1)' }}>{city.name}</text>
-                      </g>
-                    );
-                  }
-
-                  return (
-                    <g key={city.id} transform={`translate(${x}, ${y})`}>
-                      {isHub && (
-                        <circle r="12" fill="url(#hubGlow)">
-                          <animate attributeName="opacity" values="0.2;0.5;0.2" dur="3s" repeatCount="indefinite" />
-                        </circle>
                       )}
-                      <circle r={isHub ? 4 : 3} fill={isHub ? "#B32025" : "#FFFFFF"} />
-                      <text y={-10} textAnchor="middle" className={`font-mono uppercase tracking-wider select-none pointer-events-none ${isHub ? 'fill-white font-bold text-[12px]' : 'fill-neutral-400 text-[10px]'}`} style={{ textShadow: '0 2px 4px rgba(0,0,0,0.8)' }}>{city.name}</text>
+                      {city.highlighted && <circle r="14" fill="url(#hubGlow)" />}
+                      <circle
+                        r={isPrague ? 7 : city.highlighted ? 5.5 : 3}
+                        fill={city.highlighted ? '#B32025' : '#E5E5E5'}
+                        stroke={city.highlighted ? '#FFF' : 'none'}
+                        strokeWidth={2.5}
+                      />
+                      <text
+                        x={dx}
+                        y={dy}
+                        textAnchor={anchor}
+                        className={`font-mono uppercase tracking-wide ${city.highlighted
+                          ? 'fill-white font-bold text-[24px] sm:text-[17px] lg:text-[15px]'
+                          : 'fill-neutral-300 text-[17px] sm:text-[12px]'}`}
+                        style={{ paintOrder: 'stroke', stroke: 'rgba(0,0,0,0.6)', strokeWidth: 3, strokeLinejoin: 'round' }}
+                      >
+                        {city.name}
+                      </text>
                     </g>
                   );
                 })}
@@ -465,7 +470,7 @@ const Lanes: React.FC = () => {
               </svg>
 
               {/* Legend - Updated to match Prague Pulse Style via SVG */}
-              <div className="absolute bottom-8 left-8 flex gap-4 pointer-events-none z-20">
+              <div className="absolute bottom-3 left-3 sm:bottom-8 sm:left-8 flex gap-4 pointer-events-none z-20">
                 <div className="flex items-center gap-3 bg-neutral-900/90 px-4 py-2 rounded border border-neutral-700 backdrop-blur-md shadow-xl">
                   <div className="relative w-4 h-4 flex items-center justify-center">
                     <svg width="40" height="40" viewBox="0 0 40 40" className="absolute pointer-events-none">

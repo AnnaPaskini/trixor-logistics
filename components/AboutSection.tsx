@@ -19,23 +19,23 @@ const AboutSection: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
             {/* Text Content */}
             <div className="order-2 lg:order-1 space-y-6">
-              <p className="text-xl md:text-2xl font-light text-neutral-400 leading-relaxed text-center lg:text-left">
+              <p className="text-[21px] md:text-[25px] font-normal text-neutral-200 leading-[1.45] text-center lg:text-left">
                 <Trans 
                   i18nKey="about.intro" 
                   components={{ strong: <span className="text-white font-bold" /> }} 
                 />
               </p>
               
-              <p className="text-lg md:text-xl font-light text-neutral-500 leading-relaxed text-center lg:text-left">
+              <p className="text-[19px] md:text-[22px] font-normal text-neutral-300 leading-[1.5] text-center lg:text-left">
                 {t('about.history')}
               </p>
 
-              <blockquote className="text-lg md:text-xl font-light text-neutral-400 leading-relaxed italic border-l-4 border-primary pl-6 pt-4 text-center lg:text-left">
+              <blockquote className="text-[19px] md:text-[21px] font-normal text-neutral-200 leading-[1.5] italic border-l-4 border-primary pl-4 md:pl-6 text-left">
                 "{t('about.quote')}"
               </blockquote>
               
-              <p className="text-sm font-bold text-neutral-500 uppercase tracking-wider text-center lg:text-left">
-                — {t('about.quoteAuthor')}
+              <p className="text-base md:text-[17px] font-bold text-neutral-100 uppercase tracking-wide text-center lg:text-left">
+                – {t('about.quoteAuthor')}
               </p>
               
               <div className="mt-12 w-24 h-1 bg-neutral-800 rounded-full mx-auto lg:mx-0"></div>

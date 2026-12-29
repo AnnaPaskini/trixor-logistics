@@ -10,9 +10,9 @@
   },
   "about": {
     "title": "About Us",
-    "intro": "We're an <strong>asset-based</strong> European carrier on fixed shuttle routes. No brokers, no subcontractors — just <strong>our own capacity</strong> and <strong>reliable service</strong> across Central Europe.",
+    "intro": "We're an <strong>asset-based</strong> European carrier on fixed shuttle routes. No brokers, no subcontractors – just <strong>our own capacity</strong> and <strong>reliable service</strong> across Central Europe.",
     "history": "Trixor started in 2015 with one truck. Today we run a modern fleet serving top automotive and manufacturing clients. Our edge is simple: we own what we operate.",
-    "quote": "Every truck in our fleet carries my name. When I promise a delivery, it's not a broker's word — it's mine. That's why clients stay with us for years.",
+    "quote": "Every truck in our fleet carries my name. When I promise a delivery, it's not a broker's word – it's mine. That's why clients stay with us for years.",
     "quoteAuthor": "Yuri Diakonu, Founder & CEO"
   },
   "hero": {
@@ -54,7 +54,7 @@
   "lanes": {
     "badge": "Our Network",
     "title": "HIGH-FREQUENCY ROUTE NETWORK",
-    "desc": "We don't go everywhere — we go where we're strongest. Our fleet runs regular shuttles between key industrial hubs in Central Europe.",
+    "desc": "We don't go everywhere – we go where we're strongest. Our fleet runs regular shuttles between key industrial hubs in Central Europe.",
     "legend": "Active routes",
     "frequencies": {
       "daily": "Daily",
@@ -134,7 +134,7 @@
   "fleet": {
     "sectionLabel": "Gallery",
     "sectionTitle": "FLEET IN ACTION",
-    "sectionDesc": "55+ units under our direct control. Core routes — own trucks only.",
+    "sectionDesc": "55+ units under our direct control. Core routes – own trucks only.",
     "images": {
       "warehouse": { "title": "Trixor Warehouse", "desc": "Modern terminal" },
       "fleet": { "title": "Our Fleet", "desc": "Ready to roll" },
@@ -194,7 +194,7 @@
   "vacancies": {
     "sectionLabel": "Careers",
     "sectionTitle": "JOIN TRIXOR",
-    "sectionDesc": "Looking for pros to grow with us. Drivers, mechanics, dispatchers — we offer stability, fair pay, and modern equipment.",
+    "sectionDesc": "Looking for pros to grow with us. Drivers, mechanics, dispatchers – we offer stability, fair pay, and modern equipment.",
     "teamMembers": "Team members",
     "modernFleet": "Modern fleet",
     "applyNow": "Apply",

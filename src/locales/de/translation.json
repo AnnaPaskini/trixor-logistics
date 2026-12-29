@@ -10,9 +10,9 @@
   },
   "about": {
     "title": "Über uns",
-    "intro": "Wir sind ein europäischer Spediteur <strong>mit eigener Flotte</strong> auf festen Pendelrouten. Keine Makler, keine Subunternehmer — nur <strong>eigene Kapazitäten</strong> und <strong>zuverlässiger Service</strong> in ganz Mitteleuropa.",
+    "intro": "Wir sind ein europäischer Spediteur <strong>mit eigener Flotte</strong> auf festen Pendelrouten. Keine Makler, keine Subunternehmer – nur <strong>eigene Kapazitäten</strong> und <strong>zuverlässiger Service</strong> in ganz Mitteleuropa.",
     "history": "Trixor wurde 2015 gegründet. Aus einem LKW ist eine moderne Spedition geworden, die führende Kunden aus Automotive und Industrie bedient. Unser Prinzip: Wir fahren mit eigenem Equipment.",
-    "quote": "Jeder LKW in unserer Flotte trägt meinen Namen. Wenn ich eine Lieferung verspreche, ist das kein Maklerversprechen — das ist mein persönliches Wort. Deshalb bleiben Kunden jahrelang bei uns.",
+    "quote": "Jeder LKW in unserer Flotte trägt meinen Namen. Wenn ich eine Lieferung verspreche, ist das kein Maklerversprechen – das ist mein persönliches Wort. Deshalb bleiben Kunden jahrelang bei uns.",
     "quoteAuthor": "Yuri Diakonu, Gründer & CEO"
   },
   "hero": {
@@ -54,7 +54,7 @@
   "lanes": {
     "badge": "Routennetz",
     "title": "DICHTES TRANSPORTNETZ",
-    "desc": "Wir fahren nicht überall — wir fahren dort, wo wir stark sind. Unsere Flotte bedient regelmäßige Linien zwischen den wichtigsten Industriestandorten Mitteleuropas.",
+    "desc": "Wir fahren nicht überall – wir fahren dort, wo wir stark sind. Unsere Flotte bedient regelmäßige Linien zwischen den wichtigsten Industriestandorten Mitteleuropas.",
     "legend": "Aktive Routen",
     "frequencies": {
       "daily": "Täglich",
@@ -64,7 +64,7 @@
     "features": {
       "roundTrip": {
         "title": "PENDELVERKEHR",
-        "desc": "Unsere LKW fahren im Rundlauf — immer freie Kapazitäten für Export und Import."
+        "desc": "Unsere LKW fahren im Rundlauf – immer freie Kapazitäten für Export und Import."
       },
       "justInTime": {
         "title": "JUST-IN-TIME",
@@ -194,7 +194,7 @@
   "vacancies": {
     "sectionLabel": "Karriere",
     "sectionTitle": "JOBS BEI TRIXOR",
-    "sectionDesc": "Wir suchen Profis für unser wachsendes Team. Fahrer, Mechaniker, Disponenten — wir bieten Stabilität, faire Bezahlung und moderne Technik.",
+    "sectionDesc": "Wir suchen Profis für unser wachsendes Team. Fahrer, Mechaniker, Disponenten – wir bieten Stabilität, faire Bezahlung und moderne Technik.",
     "teamMembers": "Mitarbeiter",
     "modernFleet": "Moderne Flotte",
     "applyNow": "Bewerben",
