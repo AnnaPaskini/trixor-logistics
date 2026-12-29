@@ -13,7 +13,6 @@
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@fontsource/space-grotesk": "^5.2.10",
     "@gsap/react": "^2.1.2",
-    "@hcaptcha/react-hcaptcha": "^2.2.0",
     "d3-geo": "3",
     "express": "^5.2.1",
     "gsap": "^3.12.5",
