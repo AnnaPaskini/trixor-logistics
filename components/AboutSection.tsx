@@ -46,6 +46,7 @@ const AboutSection: React.FC = () => {
               <div className="relative group overflow-hidden rounded-xl border border-neutral-800 bg-neutral-800 shadow-2xl">
                 <img loading="lazy" decoding="async"
                   src="/trixor/images/Jura 4.webp"
+                  width={1900} height={1877}
                   alt="Trixor Fleet"
                   className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                 />
