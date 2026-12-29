@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { EQUIPMENT_DATA } from '../constants';
 import AboutSection from '../components/AboutSection';
 import ContactForm from '../components/ContactForm';
 import CTABanner from '../components/CTABanner';
@@ -12,17 +13,18 @@ import TrustStrip from '../components/TrustStrip';
 
 
 const HomePage: React.FC = () => {
+    const [equipment, setEquipment] = useState(EQUIPMENT_DATA[0]);
     return (
         <>
-            <Hero />
+            <Hero activeSegment={equipment} onSelect={setEquipment} />
             <TrustMarquee />
-            <Equipment />
+            <Equipment onSelect={setEquipment} />
             <AboutSection />
             <Lanes />
             <FleetEvidence />
             <TrustStrip />
             <Services />
-            <ContactForm />
+            <ContactForm selected={equipment} onSelect={setEquipment} />
             <CTABanner />
             
         </>

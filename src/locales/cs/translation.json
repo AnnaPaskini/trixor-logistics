@@ -1,5 +1,6 @@
 {
   "nav": {
+    "menu": "Menu",
     "equipment": "Technika",
     "lanes": "Trasy",
     "fleet": "Vozový park",
@@ -97,6 +98,7 @@
     }
   },
   "contact": {
+    "error": "Odeslání se nezdařilo. Zkontrolujte připojení a zkuste to znovu.",
     "sectionLabel": "Volné kapacity",
     "sectionTitle": "ZJISTĚTE DOSTUPNOST NA VAŠÍ TRASE",
     "sectionDesc": "Zadejte trasu a typ nákladu. Dispečink odpoví do 2 hodin s informací o volných vozidlech a cenách.",

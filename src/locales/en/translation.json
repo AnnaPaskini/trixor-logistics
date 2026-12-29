@@ -1,5 +1,6 @@
 {
   "nav": {
+    "menu": "Menu",
     "equipment": "Equipment",
     "lanes": "Routes",
     "fleet": "Fleet",
@@ -97,6 +98,7 @@
     }
   },
   "contact": {
+    "error": "We could not send your request. Check your connection and try again.",
     "sectionLabel": "Availability",
     "sectionTitle": "CHECK CAPACITY ON YOUR ROUTE",
     "sectionDesc": "Enter your route and cargo type. Our dispatch responds within 2 hours with availability and rates.",

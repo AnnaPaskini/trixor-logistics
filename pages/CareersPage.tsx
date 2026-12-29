@@ -24,7 +24,7 @@ const CareersPage: React.FC = () => {
                     </div>
 
                     {/* Vacancy Cards */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                         {VACANCIES_DATA.map((vacancy) => (
                             <div key={vacancy.id} className="group bg-white rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300 flex flex-col overflow-hidden">
 
@@ -76,7 +76,7 @@ const CareersPage: React.FC = () => {
                                     <div className="mt-auto">
                                         <Link
                                             to={`/careers/${vacancy.id}`}
-                                            className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-6 py-3 font-bold uppercase tracking-wider transition-all"
+                                            className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-3 py-3 font-bold text-sm xl:text-base justify-center text-center max-w-full uppercase tracking-wider transition-all"
                                         >
                                             {t('vacancies.applyNow')} <ArrowRight size={16} />
                                         </Link>

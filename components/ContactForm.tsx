@@ -4,14 +4,22 @@ import React, { useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import ScrollReveal from './ScrollReveal';
 
-const ContactForm: React.FC = () => {
+import type { EquipmentType } from '../types';
+import { EQUIPMENT_DATA } from '../constants';
+
+interface ContactFormProps {
+  selected: EquipmentType;
+  onSelect: (item: EquipmentType) => void;
+}
+
+const ContactForm: React.FC<ContactFormProps> = ({ selected, onSelect }) => {
   const { t } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [formData, setFormData] = useState({
     loading: '',
     unloading: '',
-    cargoType: 'Standard',
     weight: '',
     email: ''
   });
@@ -19,6 +27,7 @@ const ContactForm: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setSubmitError(false);
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -32,17 +41,19 @@ const ContactForm: React.FC = () => {
           from_name: 'Trixor Rate Request',
           loading_city: formData.loading,
           unloading_city: formData.unloading,
-          cargo_type: formData.cargoType,
+          cargo_type: selected.id[0].toUpperCase() + selected.id.slice(1),
           weight: formData.weight,
           email: formData.email,
         }),
       });
 
-      if (response.ok) {
+      if (!response.ok || !(await response.json()).success) {
+        setSubmitError(true);
+      } else {
         setSubmitted(true);
       }
-    } catch (error) {
-      console.error('Error:', error);
+    } catch {
+      setSubmitError(true);
     } finally {
       setLoading(false);
     }
@@ -92,7 +103,7 @@ const ContactForm: React.FC = () => {
           <div className="flex flex-col lg:flex-row gap-16">
 
             {/* Left Column: Copy */}
-            <div className="lg:w-5/12 text-white">
+            <div className="min-w-0 lg:w-5/12 text-white">
               <h2 className="text-primary font-bold tracking-widest uppercase mb-2">{t('contact.sectionLabel')}</h2>
               <h3 className="text-4xl lg:text-5xl font-black mb-6 leading-tight">
                 {t('contact.sectionTitle')}
@@ -118,15 +129,16 @@ const ContactForm: React.FC = () => {
             </div>
 
             {/* Right Column: Form */}
-            <div className="lg:w-7/12">
+            <div className="min-w-0 lg:w-7/12">
               {!submitted ? (
-                <form onSubmit={handleSubmit} className="bg-white p-8 rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300">
+                <form onSubmit={handleSubmit} className="bg-white p-4 sm:p-8 rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300">
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.loading')}</label>
+                      <label htmlFor="quote-loading" className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.loading')}</label>
                       <input
                         required
+                        id="quote-loading"
                         name="loading"
                         type="text"
                         placeholder={t('contact.form.loadingPlaceholder')}
@@ -135,9 +147,10 @@ const ContactForm: React.FC = () => {
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.unloading')}</label>
+                      <label htmlFor="quote-unloading" className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.unloading')}</label>
                       <input
                         required
+                        id="quote-unloading"
                         name="unloading"
                         type="text"
                         placeholder={t('contact.form.unloadingPlaceholder')}
@@ -147,30 +160,33 @@ const ContactForm: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-2 mb-6">
-                    <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.cargoType')}</label>
-                    <div className="grid grid-cols-3 gap-4">
-                      {['Standard', 'Mega', 'Bulk'].map((type) => (
-                        <label key={type} className={`cursor-pointer border rounded-lg p-4 text-center font-bold transition-all ${formData.cargoType === type ? 'border-primary bg-primary/5 text-primary' : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-300'}`}>
+                  <fieldset className="space-y-2 mb-6 min-w-0">
+                    <legend className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.cargoType')}</legend>
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-4">
+                      {EQUIPMENT_DATA.map((item) => (
+                        <label key={item.id} className={`cursor-pointer flex items-center justify-center min-h-12 sm:min-h-14 border rounded-lg text-[clamp(0.75rem,3.8vw,1rem)] text-center font-bold transition-colors focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ${selected.id === item.id ? 'border-primary bg-primary/5 text-primary' : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-300'}`}>
                           <input
                             type="radio"
                             name="cargoType"
-                            value={type}
-                            checked={formData.cargoType === type}
-                            onChange={handleChange}
-                            className="hidden"
+                            value={item.id}
+                            checked={selected.id === item.id}
+                            onChange={() => onSelect(item)}
+                            className="sr-only"
                           />
-                          {t(`contact.cargoTypes.${type.toLowerCase()}`)}
+                          {t(`contact.cargoTypes.${item.id}`)}
                         </label>
                       ))}
                     </div>
-                  </div>
+                  </fieldset>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.weight')}</label>
+                      <label htmlFor="quote-weight" className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.weight')}</label>
                       <input
+                        id="quote-weight"
                         name="weight"
+                        min="0.01"
+                        step="any"
                         type="number"
                         placeholder={t('contact.form.weightPlaceholder')}
                         className="w-full bg-neutral-50 border border-neutral-200 rounded-lg p-4 font-medium focus:outline-none focus:border-primary focus:bg-white transition-colors"
@@ -178,9 +194,10 @@ const ContactForm: React.FC = () => {
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.email')}</label>
+                      <label htmlFor="quote-email" className="text-xs font-bold uppercase tracking-wider text-neutral-500">{t('contact.form.email')}</label>
                       <input
                         required
+                        id="quote-email"
                         name="email"
                         type="email"
                         placeholder={t('contact.form.emailPlaceholder')}
@@ -197,6 +214,7 @@ const ContactForm: React.FC = () => {
                   >
                     {loading ? t('contact.form.sending') : t('contact.form.submit')} <Send size={18} />
                   </button>
+                  {submitError && <p role="alert" className="text-primary text-sm mt-3">{t('contact.error')}</p>}
                 </form>
               ) : (
                 <div className="bg-white p-10 rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300 h-full flex flex-col items-center justify-center text-center min-h-[500px]">
@@ -214,7 +232,10 @@ const ContactForm: React.FC = () => {
                     />
                   </p>
                   <button
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setFormData({ loading: '', unloading: '', weight: '', email: '' });
+                      setSubmitted(false);
+                    }}
                     className="mt-8 text-sm font-bold uppercase tracking-wider text-neutral-400 hover:text-primary underline"
                   >
                     {t('contact.success.another')}

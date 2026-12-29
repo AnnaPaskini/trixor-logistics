@@ -23,7 +23,7 @@ const Navbar: React.FC = () => {
     { code: 'ru', flag: 'ru' }
   ];
 
-  const currentFlag = languages.find(l => l.code === i18n.language)?.flag || 'gb';
+  const currentFlag = languages.find(l => l.code === i18n.resolvedLanguage)?.flag || 'gb';
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -142,7 +142,7 @@ const Navbar: React.FC = () => {
                 src={`https://flagcdn.com/w20/${currentFlag}.png`}
                 srcSet={`https://flagcdn.com/w40/${currentFlag}.png 2x`}
                 width="20"
-                alt={i18n.language}
+                alt={i18n.resolvedLanguage}
                 className="rounded-sm"
               />
               <ChevronDown size={14} className={`text-white transition-transform ${langOpen ? 'rotate-180' : ''}`} />
@@ -158,7 +158,7 @@ const Navbar: React.FC = () => {
                       setLangOpen(false);
                     }}
                     className={`w-full flex items-center gap-3 px-4 py-2.5 hover:bg-neutral-100 transition-colors ${
-                      i18n.language === lang.code ? 'bg-neutral-50 font-semibold' : ''
+                      i18n.resolvedLanguage === lang.code ? 'bg-neutral-50 font-semibold' : ''
                     }`}
                   >
                     <img 
@@ -187,7 +187,9 @@ const Navbar: React.FC = () => {
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-white"
+          className="lg:hidden text-white min-h-11 min-w-11 flex items-center justify-center"
+          aria-label={t('nav.menu')}
+          aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -219,7 +221,7 @@ const Navbar: React.FC = () => {
                   setIsMobileMenuOpen(false);
                 }}
                 className={`flex items-center gap-2 px-3 py-2 rounded transition-all ${
-                  i18n.language === lang.code 
+                  i18n.resolvedLanguage === lang.code
                     ? 'bg-primary text-white' 
                     : 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700'
                 }`}

@@ -7,6 +7,10 @@ import de from './src/locales/de/translation.json';
 import en from './src/locales/en/translation.json';
 import ru from './src/locales/ru/translation.json';
 
+i18n.on('languageChanged', (language) => {
+    document.documentElement.lang = i18n.resolvedLanguage || language;
+});
+
 i18n
     .use(LanguageDetector)
     .use(initReactI18next)

@@ -33,3 +33,15 @@ body {
   padding: 0;
   overflow-x: hidden;
 }
+
+
+/* Fit the longest translated words to the actual content column. */
+.hero-copy { container-type: inline-size; }
+.hero-title { font-size: min(6rem, 11.6cqi); }
+:lang(ru) .hero-title { font-size: min(6rem, 9.25cqi); }
+:lang(de) .hero-title { font-size: min(6rem, 11cqi); }
+:lang(cs) .hero-title { font-size: min(6rem, 13.5cqi); }
+section :is(h1,h2,h3,h4) { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  section :is(h2,h3).text-4xl { font-size: min(2.25rem, 8.3vw); line-height: 1.14; }
+}

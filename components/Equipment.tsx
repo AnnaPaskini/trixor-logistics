@@ -2,10 +2,11 @@
 import { ArrowRight, Box, Ruler, Weight } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import type { EquipmentType } from '../types';
 import { EQUIPMENT_DATA } from '../constants';
 import ScrollReveal from './ScrollReveal';
 
-const Equipment: React.FC = () => {
+const Equipment: React.FC<{ onSelect: (item: EquipmentType) => void }> = ({ onSelect }) => {
   const { t } = useTranslation();
   return (
     <section id="equipment" className="py-12 bg-neutral-300 scroll-mt-32 relative">
@@ -21,9 +22,9 @@ const Equipment: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {EQUIPMENT_DATA.map((item) => (
-              <div key={item.id} className="group bg-white p-8 rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300 flex flex-col">
+              <div key={item.id} className="group bg-white p-5 xl:p-8 rounded-xl shadow-xl border border-neutral-100 hover:shadow-2xl transition-all duration-300 flex flex-col">
 
                 <div className="flex-grow">
                   <div className="flex justify-between items-start mb-6">
@@ -51,7 +52,7 @@ const Equipment: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="bg-neutral-50 p-6 -mx-8 mb-6 border-y border-neutral-100">
+                  <div className="bg-neutral-50 p-5 -mx-5 xl:p-6 xl:-mx-8 mb-6 border-y border-neutral-100">
                     <p className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3">{t('equipment.idealFor')}</p>
                     <ul className="space-y-2">
                       {(t(`equipment.types.${item.id}.idealFor`, { returnObjects: true }) as string[]).map((feat, i) => (
@@ -64,7 +65,7 @@ const Equipment: React.FC = () => {
                 </div>
 
                 <div className="mt-auto">
-                  <a href="#contact" className="inline-flex items-center text-sm font-bold uppercase tracking-wider text-neutral-900 hover:text-primary transition-colors group-hover:translate-x-2 duration-300">
+                  <a href="#contact" onClick={() => onSelect(item)} className="inline-flex items-center text-sm font-bold uppercase tracking-wider text-neutral-900 hover:text-primary transition-colors group-hover:translate-x-2 duration-300">
                     {t('equipment.requestRate')} <ArrowRight size={16} className="ml-2" />
                   </a>
                 </div>

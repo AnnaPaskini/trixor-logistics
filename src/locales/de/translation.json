@@ -1,5 +1,6 @@
 {
   "nav": {
+    "menu": "Menü",
     "equipment": "Fuhrpark",
     "lanes": "Routen",
     "fleet": "Flotte",
@@ -97,6 +98,7 @@
     }
   },
   "contact": {
+    "error": "Senden fehlgeschlagen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "sectionLabel": "Freie Kapazitäten",
     "sectionTitle": "VERFÜGBARKEIT AUF IHRER ROUTE PRÜFEN",
     "sectionDesc": "Route und Ladungsart angeben. Unsere Disposition antwortet innerhalb von 2 Stunden mit freien Fahrzeugen und Preisen.",

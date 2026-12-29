@@ -17,10 +17,12 @@ const VacancyPage: React.FC = () => {
     });
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [submitError, setSubmitError] = useState(false);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
+        setSubmitError(false);
 
         try {
             const response = await fetch('https://api.web3forms.com/submit', {
@@ -40,12 +42,14 @@ const VacancyPage: React.FC = () => {
                 }),
             });
 
-            if (response.ok) {
+            if (!response.ok || !(await response.json()).success) {
+                setSubmitError(true);
+            } else {
                 setSubmitted(true);
                 setFormData({ name: '', phone: '', email: '', message: '' });
             }
-        } catch (error) {
-            console.error('Error:', error);
+        } catch {
+            setSubmitError(true);
         } finally {
             setLoading(false);
         }
@@ -119,7 +123,7 @@ const VacancyPage: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-xl p-8 relative overflow-hidden flex flex-col">
+                    <div className="bg-white rounded-xl p-4 sm:p-8 relative overflow-hidden flex flex-col">
                         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5"></div>
                         <div className="relative z-10 flex flex-col flex-grow">
                             {submitted ? (
@@ -204,13 +208,14 @@ const VacancyPage: React.FC = () => {
                                             <Send size={18} />
                                             {loading ? t('contact.form.sending') : t('vacancies.form.submit')}
                                         </button>
+                                      {submitError && <p role="alert" className="text-primary text-sm mt-3">{t('contact.error')}</p>}
                                     </form>
 
                                     <div className="mt-6 pt-6 border-t border-neutral-200 text-center">
                                         <p className="text-neutral-500 text-sm mb-2">{t('vacancies.form.sendCv')}:</p>
                                         <a
                                             href="mailto:anna.paskini@outlook.com"
-                                            className="flex items-center justify-center gap-2 text-primary font-bold hover:underline"
+                                            className="flex items-center justify-center gap-2 text-primary text-sm sm:text-base font-bold hover:underline [overflow-wrap:anywhere]"
                                         >
                                             <Send size={16} />
                                             anna.paskini@outlook.com

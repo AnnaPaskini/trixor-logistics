@@ -2,6 +2,7 @@
 import { ArrowDown, CheckCircle2 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { EquipmentType } from '../types';
 import { EQUIPMENT_DATA } from '../constants';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -82,15 +83,18 @@ const AnimatedCounter: React.FC<{ value: string }> = ({ value }) => {
   );
 };
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  activeSegment: EquipmentType;
+  onSelect: (item: EquipmentType) => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ activeSegment, onSelect }) => {
   const { t } = useTranslation();
-  const [activeSegment, setActiveSegment] = useState(EQUIPMENT_DATA[0]);
- useGSAP(() => {
+  useGSAP(() => {
+              if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches) return;
               gsap.from('.hero-title', {
                 y: 40,
-                opacity: 0,
-                duration: 1.3,
-                delay: 0.3,
+                duration: 0.5,
                 ease: 'power2.out',
               });
           
@@ -119,24 +123,25 @@ const Hero: React.FC = () => {
         loop
         playsInline
         poster="/trixor/images/hero-poster.webp"
-        preload="metadata"
+        preload="none"
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover z-0"
       >
-        <source src="/trixor/video/Trixor hero v2.mp4" type="video/mp4" />
+        <source media="(min-width: 768px) and (prefers-reduced-motion: no-preference)" src="/trixor/video/Trixor hero v2.mp4" type="video/mp4" />
       </video>
 
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/50 z-0"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-black/75 to-black/55 z-0"></div>
 
       <div className="container mx-auto px-4 md:px-8 relative z-10 flex-grow flex flex-col justify-center pb-12 md:pb-24">
-        <div className="max-w-4xl">
-          <div className="inline-block px-1 py-3 text-white text-l font-mono font-bold tracking-widest uppercase mb-6">
+        <div className="max-w-4xl hero-copy">
+          <div className="inline-block py-1 md:py-3 text-white text-xs md:text-base font-mono font-bold tracking-widest uppercase mb-4 md:mb-6">
             {t('hero.badge')}
           </div>
-          <h1 className="hero-title text-5xl md:text-8xl font-black leading-tight mb-6 tracking-tight">
-            {t('hero.title')}<span className="inline-block w-4 h-4 md:w-5 md:h-5 bg-primary rounded-full ml-3 relative -bottom-1"></span>
+          <h1 className="hero-title font-black leading-[1.08] mb-4 md:mb-6 tracking-tight">
+            {t('hero.title')}<span className="text-red-500" aria-hidden="true">.</span>
           </h1>
-          <p className="hero-subtitle text-xl md:text-2xl text-neutral-200 max-w-2xl mb-12 font-light">
+          <p className="hero-subtitle text-base md:text-2xl text-white max-w-2xl mb-6 md:mb-12 md:font-light">
             {t('hero.subtitle')} <br />
             {t('hero.subtitleLine2')}
           </p>
@@ -148,17 +153,18 @@ const Hero: React.FC = () => {
           {EQUIPMENT_DATA.map((item) => (
             <button
               key={item.id}
-              onClick={() => setActiveSegment(item)}
-              className={`p-6 text-left transition-all duration-300 relative group overflow-hidden rounded-xl ${activeSegment.id === item.id
-                ? 'bg-neutral-700/80 backdrop-blur-md border-l-4 border-primary'
-                : 'bg-neutral-800/60 backdrop-blur-sm hover:bg-neutral-700/60'
+              aria-pressed={activeSegment.id === item.id}
+              onClick={() => onSelect(item)}
+              className={`px-4 py-3 md:p-5 lg:p-6 text-left transition-colors border-l-4 duration-300 relative group overflow-hidden rounded-xl ${activeSegment.id === item.id
+                ? 'bg-neutral-700/80 backdrop-blur-md border-primary'
+                : 'bg-neutral-900/75 border-transparent backdrop-blur-sm hover:bg-neutral-700/60'
                 }`}
             >
-              <div className="flex justify-between items-start mb-2">
+              <div className="flex justify-between items-start md:mb-2">
                 <span className="font-black text-lg tracking-wider uppercase">{item.name}</span>
-                <item.icon className={`w-6 h-6 ${activeSegment.id === item.id ? 'text-white' : 'text-neutral-600 group-hover:text-primary'}`} />
+                <item.icon className={`w-6 h-6 ${activeSegment.id === item.id ? 'text-white' : 'text-neutral-300 group-hover:text-white'}`} />
               </div>
-              <p className={`text-sm ${activeSegment.id === item.id ? 'text-white/90' : 'text-neutral-500'}`}>
+              <p className={`text-sm ${activeSegment.id === item.id ? 'text-white' : 'text-neutral-300'}`}>
                 {t(`equipment.types.${item.id}.subtitle`)}
               </p>
 
@@ -169,18 +175,18 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Dynamic Details based on Selection */}
-        <div className="hero-tabs mt-8 md:mt-12 mb-8 md:mb-16 w-full md:max-w-4xl">
-        <div className="flex flex-col md:flex-row gap-6 items-start md:items-center text-lg text-neutral-400">
+        <div className="hero-tabs mt-4 md:mt-12 mb-2 md:mb-16 w-full md:max-w-4xl">
+        <div className="flex flex-col md:flex-row gap-2 md:gap-6 items-start md:items-center text-sm md:text-lg text-neutral-200">
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={32} className="text-primary" />
+            <CheckCircle2 size={32} className="size-5 md:size-8 text-red-400 shrink-0" />
             <span className="text-white font-medium">{t(`equipment.types.${activeSegment.id}.idealFor.0`)}</span>
           </div>
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={32} className="text-primary" />
+            <CheckCircle2 size={32} className="size-5 md:size-8 text-red-400 shrink-0" />
             <span>{t('hero.volume')} <span className="text-white font-mono">{activeSegment.volume}</span></span>
           </div>
-          <a href="#contact" className="md:ml-auto flex items-center gap-2 text-white font-bold uppercase tracking-wider hover:text-primary transition-colors group">
-            {t('hero.checkAvailability')} <ArrowDown size={32} className="group-hover:translate-y-2 transition-transform" />
+          <a href="#contact" className="mt-3 md:mt-0 w-full md:w-auto md:ml-auto flex items-center justify-center px-3 py-3 gap-2 text-white bg-primary hover:bg-primary-dark rounded-lg font-bold text-center uppercase tracking-wide transition-colors group">
+            {t('hero.checkAvailability')} <ArrowDown size={22} className="shrink-0 group-hover:translate-y-1 transition-transform" />
           </a>
         </div>
         </div>
@@ -214,15 +220,15 @@ const Hero: React.FC = () => {
         {/* Top Accent Line */}
         <div className="absolute top-0 left-0 w-full h-0.5 animate-scan-line opacity-80 z-20"></div>
 
-        <div className="container mx-auto px-12 md:px-8 pt-8 pb-8 relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div className="container mx-auto px-4 md:px-8 pt-8 pb-8 relative z-10">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-8">
             {['fleetUnits', 'walkingFloors', 'shipments', 'onTime', 'dispatch'].map((key) => (
               <div key={key} className="flex flex-col">
-                <span className="text-4xl md:text-6xl font-black text-white font-mono">
+                <span className="text-4xl lg:text-6xl font-black text-white font-mono">
                   <AnimatedCounter value={t(`stats.${key}.value`)} />
                 </span>
-                <span className="text-xs font-bold text-primary uppercase tracking-widest">{t(`stats.${key}.label`)}</span>
-                <span className="text-xs text-neutral-500">{t(`stats.${key}.subLabel`)}</span>
+                <span className="text-xs font-bold text-red-400 uppercase tracking-widest">{t(`stats.${key}.label`)}</span>
+                <span className="text-xs text-neutral-300">{t(`stats.${key}.subLabel`)}</span>
               </div>
             ))}
           </div>

@@ -1,6 +1,6 @@
 
 import { geoMercator, geoPath } from 'd3-geo';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { feature } from 'topojson-client';
 import ScrollReveal from './ScrollReveal';
@@ -125,16 +125,29 @@ const Lanes: React.FC = () => {
     '3x Weekly': '3xWeekly'
   };
 
-  // Fetch and Parse TopoJSON
+  const sectionRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    fetch(GEO_URL)
-      .then(res => res.json())
-      .then(data => {
-        // Convert TopoJSON to GeoJSON features
-        const countries = feature(data, data.objects.countries) as any;
-        setGeographies(countries.features);
-      })
-      .catch(err => console.error("Failed to load map data", err));
+    if (!sectionRef.current) return;
+    const controller = new AbortController();
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      fetch(GEO_URL, { signal: controller.signal })
+        .then(res => res.json())
+        .then(data => {
+          const countries = feature(data, data.objects.countries) as any;
+          setGeographies(countries.features);
+        })
+        .catch(err => {
+          if (!controller.signal.aborted) console.error("Failed to load map data", err);
+        });
+    }, { rootMargin: '900px' });
+    observer.observe(sectionRef.current);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
   }, []);
 
   // Custom Projection for Central Europe
@@ -174,7 +187,7 @@ const Lanes: React.FC = () => {
   };
 
   return (
-    <section id="lanes" className="py-24 bg-[#0A0A0A] text-white overflow-hidden relative scroll-mt-24">
+    <section ref={sectionRef} id="lanes" className="py-24 bg-[#0A0A0A] text-white overflow-hidden relative scroll-mt-24">
       <ScrollReveal>
         <div className="container mx-auto px-4 md:px-8 relative z-10">
 

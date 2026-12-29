@@ -25,7 +25,7 @@ const FleetEvidence: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-auto md:h-[500px]">
             {/* Main Large Image */}
             <div className="lg:col-span-2 md:row-span-2 relative group overflow-hidden bg-neutral-900">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/trixor/images/TrixorWarehouse.webp"
                 alt="Trixor Warehouse"
                 onError={handleImageError}
@@ -39,7 +39,7 @@ const FleetEvidence: React.FC = () => {
 
             {/* Secondary Images */}
             <div className="relative group overflow-hidden bg-neutral-900">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/trixor/images/Trixor1.webp"
                 alt="Trixor Fleet"
                 onError={handleImageError}
@@ -52,7 +52,7 @@ const FleetEvidence: React.FC = () => {
             </div>
 
             <div className="relative group overflow-hidden bg-neutral-900">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/trixor/images/Mechnik1.webp"
                 alt="Fleet Mechanic"
                 onError={handleImageError}
@@ -65,7 +65,7 @@ const FleetEvidence: React.FC = () => {
             </div>
 
             <div className="relative group overflow-hidden bg-neutral-900 md:col-span-2 lg:col-span-2">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/trixor/images/PHOTO-2025-12-16-10-27-58.webp"
                 alt="Trixor Team"
                 onError={handleImageError}
