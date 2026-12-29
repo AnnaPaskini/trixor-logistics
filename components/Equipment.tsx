@@ -9,7 +9,7 @@ import ScrollReveal from './ScrollReveal';
 const Equipment: React.FC<{ onSelect: (item: EquipmentType) => void }> = ({ onSelect }) => {
   const { t } = useTranslation();
   return (
-    <section id="equipment" className="py-12 bg-neutral-300 scroll-mt-32 relative">
+    <section id="equipment" className="py-12 bg-neutral-300 relative">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5"></div>
       
       <ScrollReveal>

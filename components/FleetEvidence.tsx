@@ -11,7 +11,7 @@ const FleetEvidence: React.FC = () => {
   };
 
   return (
-    <section id="fleet" className="py-24 bg-white relative scroll-mt-32">
+    <section id="fleet" className="py-24 bg-white relative">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5"></div>
 
       <ScrollReveal>

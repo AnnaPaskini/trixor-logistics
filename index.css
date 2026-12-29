@@ -23,9 +23,20 @@
 
 /* Ensure smooth scrolling and basic font antialiasing overrides */
 html {
+  --site-nav-height: 4.25rem;
+  scroll-padding-top: var(--site-nav-height);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 1024px) {
+  html { --site-nav-height: clamp(4.25rem, 5.5vw, 5rem); }
+}
+.site-nav-inner { height: var(--site-nav-height); }
+.site-nav-panel {
+  max-height: calc(100vh - var(--site-nav-height));
+  max-height: calc(100dvh - var(--site-nav-height));
 }
 
 body {

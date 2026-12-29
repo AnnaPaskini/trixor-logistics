@@ -1,12 +1,7 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Menu, Phone, X, ChevronDown } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -59,27 +54,27 @@ const Navbar: React.FC = () => {
     setIsMobileMenuOpen(false);
   };
 
-  useGSAP(() => {
-    const navTween = gsap.timeline({
-      scrollTrigger: {
-        trigger: 'nav',
-        start: 'bottom top',
-      }
-    });
-    navTween.fromTo('nav', { backgroundColor: 'transparent' }, {
-      backgroundColor: '#00000050',
-      backdropFilter: 'blur(10px)',
-      duration: 1,
-      ease: 'power1.inOut'
-    });
-  });
+  // Keep the hero transparent only at the very top. No animation may override
+  // the solid background while the navigation is above light sections.
+  useLayoutEffect(() => {
+    const syncHeader = () => setIsScrolled(window.scrollY > 0);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    window.addEventListener('pageshow', syncHeader);
+    return () => {
+      window.removeEventListener('scroll', syncHeader);
+      window.removeEventListener('pageshow', syncHeader);
+    };
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeMenus = () => {
+      setIsMobileMenuOpen(false);
+      setLangOpen(false);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    desktop.addEventListener('change', closeMenus);
+    return () => desktop.removeEventListener('change', closeMenus);
   }, []);
 
   useEffect(() => {
@@ -100,30 +95,32 @@ const Navbar: React.FC = () => {
     { name: t('nav.contact'), href: '/#contact' },
   ];
 
+  const solid = isScrolled || isMobileMenuOpen || langOpen || location.pathname !== '/';
+
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-neutral-900 shadow-xl py-3' : 'bg-transparent py-5'}`}
+      className={`fixed inset-x-0 top-0 z-50 ${solid ? 'bg-neutral-900 shadow-md' : 'bg-transparent'}`}
     >
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex items-center justify-between w-full">
+      <div className="site-nav-inner mx-auto w-full max-w-screen-2xl px-4 md:px-8">
+        <div className="flex items-center justify-between gap-4 w-full h-full">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group flex-shrink-0">
+        <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 group flex-shrink-0">
           <div className="w-10 h-10 bg-primary flex items-center justify-center font-black text-white text-2xl tracking-tighter group-hover:bg-primary-dark transition-colors">
             T
           </div>
-          <div className={`font-black text-xl tracking-tighter uppercase ${isScrolled ? 'text-white' : 'text-white'}`}>
+          <div className="font-black text-xl tracking-tighter uppercase text-white">
             Trixor<span className="text-primary">.</span>
           </div>
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+        <div className="hidden lg:flex items-center gap-[clamp(1rem,1.65vw,1.5rem)]">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="text-xs xl:text-sm font-bold uppercase tracking-wider text-white/80 hover:text-primary transition-colors whitespace-nowrap"
+              className="text-[clamp(0.75rem,1.08vw,0.875rem)] font-bold uppercase tracking-wider text-white/90 hover:text-white transition-colors whitespace-nowrap"
             >
               {link.name}
             </a>
@@ -199,7 +196,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-neutral-900 border-t border-neutral-800 p-6 flex flex-col gap-6 shadow-2xl">
+        <div className="site-nav-panel lg:hidden absolute top-full left-0 w-full bg-neutral-900 border-t border-neutral-800 px-4 py-5 sm:px-6 flex flex-col gap-5 overflow-y-auto overscroll-contain shadow-xl">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -212,7 +209,7 @@ const Navbar: React.FC = () => {
           ))}
           
           {/* Mobile Language Selector */}
-          <div className="flex items-center gap-2 pt-4 border-t border-neutral-800">
+          <div className="grid grid-cols-4 gap-2 pt-4 border-t border-neutral-800">
             {languages.map((lang) => (
               <button
                 key={lang.code}
@@ -220,7 +217,7 @@ const Navbar: React.FC = () => {
                   i18n.changeLanguage(lang.code);
                   setIsMobileMenuOpen(false);
                 }}
-                className={`flex items-center gap-2 px-3 py-2 rounded transition-all ${
+                className={`flex items-center justify-center gap-2 min-h-11 rounded transition-colors ${
                   i18n.resolvedLanguage === lang.code
                     ? 'bg-primary text-white' 
                     : 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700'

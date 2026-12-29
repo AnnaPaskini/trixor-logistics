@@ -28,7 +28,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ selected, onSelect }) => {
   };
 
   return (
-    <section id="contact" className="bg-neutral-900 py-24 border-t border-neutral-800 scroll-mt-40 relative overflow-hidden">
+    <section id="contact" className="bg-neutral-900 py-24 border-t border-neutral-800 relative overflow-hidden">
       
       <style>
         {`
