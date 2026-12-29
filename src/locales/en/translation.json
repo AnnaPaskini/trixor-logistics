@@ -53,23 +53,33 @@
   },
   "lanes": {
     "badge": "Our Network",
-    "title": "HIGH-FREQUENCY ROUTE NETWORK",
-    "desc": "We don't go everywhere – we go where we're strongest. Our fleet runs regular shuttles between key industrial hubs in Central Europe.",
-    "legend": "Active routes",
-    "frequencies": {
-      "daily": "Daily",
-      "3xWeekly": "3× weekly",
-      "2xWeekly": "2× weekly"
+    "title": "Main routes from Czechia",
+    "curtain": "Curtain-sided trailers",
+    "walking": "Walking Floor",
+    "additional": "We also serve Belgium and the Netherlands.",
+    "caption": "Routes are shown schematically. Cities are marked for reference.",
+    "countries": {
+      "CZ": "Czechia",
+      "DE": "Germany",
+      "FR": "France",
+      "IT": "Italy",
+      "RO": "Romania",
+      "CH": "Switzerland",
+      "BE": "Belgium",
+      "NL": "Netherlands"
     },
-    "features": {
-      "roundTrip": {
-        "title": "ROUND-TRIP OPERATIONS",
-        "desc": "Continuous loops ensure capacity for both export and import legs."
-    },
-      "justInTime": {
-        "title": "JUST-IN-TIME DELIVERY",
-        "desc": "Short transit times with two-driver crews on DE-CZ lanes."
-    }
+    "cities": {
+      "prague": "Prague",
+      "berlin": "Berlin",
+      "hamburg": "Hamburg",
+      "paris": "Paris",
+      "amsterdam": "Amsterdam",
+      "brussels": "Brussels",
+      "bern": "Bern",
+      "rome": "Rome",
+      "bucharest": "Bucharest",
+      "warsaw": "Warsaw",
+      "bratislava": "Bratislava"
     }
   },
   "services": {
@@ -183,10 +193,10 @@
       "Reliable fleet",
       "Always on time",
       "Own trucks",
-      "Office in Poland",
-      "All of Europe",
+      "Czechia ↔ France",
+      "Czechia ↔ Germany",
       "24/7 support",
-      "Office in Slovakia",
+      "Czechia ↔ Italy",
       "No middlemen",
       "HQ in Prague"
     ]

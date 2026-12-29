@@ -53,23 +53,33 @@
   },
   "lanes": {
     "badge": "Routennetz",
-    "title": "DICHTES TRANSPORTNETZ",
-    "desc": "Wir fahren nicht überall – wir fahren dort, wo wir stark sind. Unsere Flotte bedient regelmäßige Linien zwischen den wichtigsten Industriestandorten Mitteleuropas.",
-    "legend": "Aktive Routen",
-    "frequencies": {
-      "daily": "Täglich",
-      "3xWeekly": "3× wöchentlich",
-      "2xWeekly": "2× wöchentlich"
+    "title": "Hauptrouten ab Tschechien",
+    "curtain": "Planenauflieger",
+    "walking": "Walking Floor",
+    "additional": "Wir fahren auch nach Belgien und in die Niederlande.",
+    "caption": "Die Karte zeigt die Routen schematisch. Die Städte dienen der Orientierung.",
+    "countries": {
+      "CZ": "Tschechien",
+      "DE": "Deutschland",
+      "FR": "Frankreich",
+      "IT": "Italien",
+      "RO": "Rumänien",
+      "CH": "Schweiz",
+      "BE": "Belgien",
+      "NL": "Niederlande"
     },
-    "features": {
-      "roundTrip": {
-        "title": "PENDELVERKEHR",
-        "desc": "Unsere LKW fahren im Rundlauf – immer freie Kapazitäten für Export und Import."
-      },
-      "justInTime": {
-        "title": "JUST-IN-TIME",
-        "desc": "Kurze Laufzeiten und Doppelbesatzung auf DE-CZ Strecken."
-      }
+    "cities": {
+      "prague": "Prag",
+      "berlin": "Berlin",
+      "hamburg": "Hamburg",
+      "paris": "Paris",
+      "amsterdam": "Amsterdam",
+      "brussels": "Brüssel",
+      "bern": "Bern",
+      "rome": "Rom",
+      "bucharest": "Bukarest",
+      "warsaw": "Warschau",
+      "bratislava": "Bratislava"
     }
   },
   "services": {
@@ -183,10 +193,10 @@
       "Zuverlässige Flotte",
       "Immer pünktlich",
       "Eigene Fahrzeuge",
-      "Büro in Polen",
-      "Ganz Europa",
+      "Tschechien ↔ Frankreich",
+      "Tschechien ↔ Deutschland",
       "Support 24/7",
-      "Büro in der Slowakei",
+      "Tschechien ↔ Italien",
       "Ohne Mittler",
       "Zentrale in Prag"
     ]

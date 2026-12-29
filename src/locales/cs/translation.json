@@ -53,23 +53,33 @@
   },
   "lanes": {
     "badge": "Síť tras",
-    "title": "HUSTÁ SÍŤ PŘEPRAV",
-    "desc": "Nejezdíme všude – jezdíme tam, kde jsme silní. Náš vozový park operuje na pravidelných linkách mezi klíčovými průmyslovými centry střední Evropy.",
-    "legend": "Aktivní trasy",
-    "frequencies": {
-      "daily": "Denně",
-      "3xWeekly": "3× týdně",
-      "2xWeekly": "2× týdně"
+    "title": "Hlavní trasy z Česka",
+    "curtain": "Plachtové návěsy",
+    "walking": "Walking Floor",
+    "additional": "Jezdíme také do Belgie a Nizozemska.",
+    "caption": "Trasy jsou znázorněny schematicky. Města slouží pro orientaci.",
+    "countries": {
+      "CZ": "Česko",
+      "DE": "Německo",
+      "FR": "Francie",
+      "IT": "Itálie",
+      "RO": "Rumunsko",
+      "CH": "Švýcarsko",
+      "BE": "Belgie",
+      "NL": "Nizozemsko"
     },
-    "features": {
-      "roundTrip": {
-        "title": "KYVADLOVÁ DOPRAVA",
-        "desc": "Naše vozidla jezdí v okruzích – vždy máme volné kapacity na export i import."
-      },
-      "justInTime": {
-        "title": "JUST-IN-TIME",
-        "desc": "Krátké přepravní časy a posádky ve dvojici na trasách DE-CZ."
-      }
+    "cities": {
+      "prague": "Praha",
+      "berlin": "Berlín",
+      "hamburg": "Hamburk",
+      "paris": "Paříž",
+      "amsterdam": "Amsterdam",
+      "brussels": "Brusel",
+      "bern": "Bern",
+      "rome": "Řím",
+      "bucharest": "Bukurešť",
+      "warsaw": "Varšava",
+      "bratislava": "Bratislava"
     }
   },
   "services": {
@@ -183,10 +193,10 @@
       "Spolehlivá flotila",
       "Vždy včas",
       "Vlastní vozidla",
-      "Pobočka v Polsku",
-      "Celá Evropa",
+      "Česko ↔ Francie",
+      "Česko ↔ Německo",
       "Podpora 24/7",
-      "Pobočka na Slovensku",
+      "Česko ↔ Itálie",
       "Bez prostředníků",
       "Centrála v Praze"
     ]
