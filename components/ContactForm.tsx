@@ -1,5 +1,5 @@
 
-import { CheckCircle, Send } from 'lucide-react';
+import { Check, CheckCircle, Send } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import ScrollReveal from './ScrollReveal';
@@ -114,15 +114,15 @@ const ContactForm: React.FC<ContactFormProps> = ({ selected, onSelect }) => {
 
               <ul className="space-y-4">
                 <li className="flex items-center gap-3">
-                  <div className="bg-primary/20 p-1 rounded-full text-primary"><CheckCircle size={16} /></div>
+                  <Check size={20} aria-hidden="true" strokeWidth={2.75} className="shrink-0 text-white" />
                   <span className="font-medium">{t('contact.benefits.response')}</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="bg-primary/20 p-1 rounded-full text-primary"><CheckCircle size={16} /></div>
+                  <Check size={20} aria-hidden="true" strokeWidth={2.75} className="shrink-0 text-white" />
                   <span className="font-medium">{t('contact.benefits.directFleet')}</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="bg-primary/20 p-1 rounded-full text-primary"><CheckCircle size={16} /></div>
+                  <Check size={20} aria-hidden="true" strokeWidth={2.75} className="shrink-0 text-white" />
                   <span className="font-medium">{t('contact.benefits.pricing')}</span>
                 </li>
               </ul>

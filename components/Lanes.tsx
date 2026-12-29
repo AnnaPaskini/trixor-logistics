@@ -195,10 +195,8 @@ const Lanes: React.FC = () => {
 
             {/* Text Content */}
             <div className="w-full max-w-4xl text-center">
-              <div className="inline-block px-10 py-3 border border-primary/50 bg-neutral-900/50 text-white text-l font-mono font-bold tracking-widest uppercase mb-6">
-                {t('lanes.badge')}
-              </div>
-              <h2 className="text-4xl font-black mb-6">{t('lanes.title')}</h2>
+              <p className="section-caption mb-5">{t('lanes.badge')}</p>
+              <h2 className="network-title font-black tracking-tight text-balance mb-6">{t('lanes.title')}</h2>
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
                 {t('lanes.desc')}
               </p>

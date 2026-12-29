@@ -14,11 +14,7 @@ const AboutSection: React.FC = () => {
 
       <ScrollReveal>
         <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="text-center mb-10">
-             <span className="inline-block px-10 py-3 border border-primary/50 bg-neutral-900/50 text-white text-l font-mono font-bold tracking-widest uppercase">
-               {t('about.title')}
-             </span>
-          </div>
+          <h2 className="section-caption mb-10">{t('about.title')}</h2>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
             {/* Text Content */}

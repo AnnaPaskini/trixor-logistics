@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Clock, MapPin, Send } from 'lucide-react';
+import { ArrowLeft, Check, CheckCircle2, Clock, MapPin, Send } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
@@ -115,7 +115,7 @@ const VacancyPage: React.FC = () => {
                             <ul className="space-y-2">
                                 {(t(`vacancies.jobs.${id}.requirements`, { returnObjects: true }) as string[]).map((req, i) => (
                                     <li key={i} className="flex items-start gap-2 text-neutral-300 text-sm">
-                                        <CheckCircle2 size={16} className="text-primary flex-shrink-0 mt-0.5" />
+                                        <Check size={16} aria-hidden="true" strokeWidth={2.5} className="text-white shrink-0 mt-0.5" />
                                         {req}
                                     </li>
                                 ))}

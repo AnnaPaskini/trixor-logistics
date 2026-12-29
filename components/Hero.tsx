@@ -1,5 +1,5 @@
 
-import { ArrowDown, CheckCircle2 } from 'lucide-react';
+import { ArrowDown, Check } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { EquipmentType } from '../types';
@@ -139,7 +139,7 @@ const Hero: React.FC<HeroProps> = ({ activeSegment, onSelect }) => {
             {t('hero.badge')}
           </div>
           <h1 className="hero-title font-black leading-[1.08] mb-4 md:mb-6 tracking-tight">
-            {t('hero.title')}<span className="text-red-500" aria-hidden="true">.</span>
+            {t('hero.title')}<span className="text-primary" aria-hidden="true">.</span>
           </h1>
           <p className="hero-subtitle text-base md:text-2xl text-white max-w-2xl mb-6 md:mb-12 md:font-light">
             {t('hero.subtitle')} <br />
@@ -178,11 +178,11 @@ const Hero: React.FC<HeroProps> = ({ activeSegment, onSelect }) => {
         <div className="hero-tabs mt-4 md:mt-12 mb-2 md:mb-16 w-full md:max-w-4xl">
         <div className="flex flex-col md:flex-row gap-2 md:gap-6 items-start md:items-center text-sm md:text-lg text-neutral-200">
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={32} className="size-5 md:size-8 text-red-400 shrink-0" />
+            <Check aria-hidden="true" strokeWidth={2.75} className="size-5 md:size-6 text-white shrink-0" />
             <span className="text-white font-medium">{t(`equipment.types.${activeSegment.id}.idealFor.0`)}</span>
           </div>
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={32} className="size-5 md:size-8 text-red-400 shrink-0" />
+            <Check aria-hidden="true" strokeWidth={2.75} className="size-5 md:size-6 text-white shrink-0" />
             <span>{t('hero.volume')} <span className="text-white font-mono">{activeSegment.volume}</span></span>
           </div>
           <a href="#contact" className="mt-3 md:mt-0 w-full md:w-auto md:ml-auto flex items-center justify-center px-3 py-3 gap-2 text-white bg-primary hover:bg-primary-dark rounded-lg font-bold text-center uppercase tracking-wide transition-colors group">
@@ -216,7 +216,7 @@ const Hero: React.FC<HeroProps> = ({ activeSegment, onSelect }) => {
       </style>
 
       {/* Stats Footer */}
-      <div className="backdrop-blur md:mt-auto relative z-10 bg-neutral-900/60 shadow-2xl">
+      <div className="backdrop-blur md:mt-auto relative z-10 bg-neutral-900/85 shadow-2xl">
         {/* Top Accent Line */}
         <div className="absolute top-0 left-0 w-full h-0.5 animate-scan-line opacity-80 z-20"></div>
 
@@ -227,8 +227,8 @@ const Hero: React.FC<HeroProps> = ({ activeSegment, onSelect }) => {
                 <span className="text-4xl lg:text-6xl font-black text-white font-mono">
                   <AnimatedCounter value={t(`stats.${key}.value`)} />
                 </span>
-                <span className="text-xs font-bold text-red-400 uppercase tracking-widest">{t(`stats.${key}.label`)}</span>
-                <span className="text-xs text-neutral-300">{t(`stats.${key}.subLabel`)}</span>
+                <span className="mt-1 text-xs lg:text-sm font-bold text-neutral-100 uppercase tracking-wider">{t(`stats.${key}.label`)}</span>
+                <span className="mt-0.5 text-xs text-neutral-300">{t(`stats.${key}.subLabel`)}</span>
               </div>
             ))}
           </div>

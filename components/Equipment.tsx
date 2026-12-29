@@ -1,5 +1,5 @@
 
-import { ArrowRight, Box, Ruler, Weight } from 'lucide-react';
+import { ArrowRight, Box, Check, Ruler, Weight } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { EquipmentType } from '../types';
@@ -57,7 +57,7 @@ const Equipment: React.FC<{ onSelect: (item: EquipmentType) => void }> = ({ onSe
                     <ul className="space-y-2">
                       {(t(`equipment.types.${item.id}.idealFor`, { returnObjects: true }) as string[]).map((feat, i) => (
                         <li key={i} className="flex items-start gap-2 text-sm text-neutral-700">
-                          <span className="text-primary font-bold">✓</span> {feat}
+                          <Check size={16} aria-hidden="true" strokeWidth={2.5} className="shrink-0 mt-0.5 text-neutral-700" /> {feat}
                         </li>
                       ))}
                     </ul>
